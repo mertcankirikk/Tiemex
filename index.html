@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tiemex & Stefco | Transport, logistiek en warehousing in Europa</title>
+<meta name="description" content="Fullservice logistieke dienstverlener in Zevenaar en Andelst. Transport, groupage en warehousing in heel Europa, met Duitsland als specialiteit.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2b7a2a;--deep:#1d5a1f;--leaf:#4a9c44;--yellow:#ffc91f;--ink:#1f241e;--soft:#566054;--line:#d5dcd2;--pale:#eef3ec;--dark:#2e2e2e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:400 1.0625rem/1.6 Barlow,Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Arial,sans-serif;line-height:1.1;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:16px;max-width:20ch}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:3px}
+.hero :focus-visible,.foot :focus-visible{outline-color:#fff}
+.in{max-width:1180px;margin:0 auto;padding-left:22px;padding-right:22px}
+.lead{color:var(--soft);font-size:1.15rem;max-width:58ch}
+.sec{padding-top:clamp(64px,9vw,112px)}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:600;padding:14px 24px;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffd95c}
+.demo{background:var(--dark);color:#fff;font-size:.9rem;text-align:center;padding:7px 16px}
+
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:26px;min-height:74px}
+.logo{margin-right:auto;font:700 1.35rem "Barlow Semi Condensed",Arial,sans-serif;text-decoration:none;display:flex;align-items:center}
+.logo img{height:42px;width:auto;display:block}
+.nav{display:flex;gap:24px}
+.nav a{text-decoration:none;font-weight:500;padding:8px 0}
+.nav a:hover{color:var(--green);text-decoration:underline;text-underline-offset:6px}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:4px;padding:9px 14px;font-weight:600;cursor:pointer}
+
+.hero{background:var(--green);color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px 40px;align-items:center;padding-top:36px;padding-bottom:36px}
+h1{font-size:clamp(2.7rem,6.2vw,5rem);font-weight:700;margin-bottom:22px}
+.hero p{font-size:1.2rem;max-width:42ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:30px}
+.cta a:not(.btn){font-weight:600;text-underline-offset:5px}
+.mapbox{position:relative;min-width:0}
+#map{display:block;width:100%;height:auto}
+.land{fill:#256d25;stroke:var(--green);stroke-width:1.2}
+.land.served{fill:var(--leaf);cursor:pointer}
+.land.served:not(.on):hover{fill:#63b35c}
+.land.home{fill:#8fce86}
+.land.on{fill:#12400f}
+.route{fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:2;stroke-dasharray:3 6}
+.route.on{stroke:var(--yellow);stroke-opacity:1;stroke-width:4;stroke-dasharray:none}
+.code{cursor:pointer}
+.code circle{fill:#fff;stroke:var(--deep);stroke-width:2}
+.code text{font:700 15px "Barlow Semi Condensed",Arial,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.code.on circle{fill:var(--yellow)}
+.picker{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.35);padding-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:16px 40px}
+.picker h2{font-size:1.7rem;margin-bottom:4px}
+.picker p{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chips button{background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:4px;padding:8px 13px;cursor:pointer;font-weight:500}
+.chips button:hover{background:var(--deep)}
+.chips button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.pause{position:absolute;right:0;bottom:0;background:var(--deep);color:#fff;border:0;border-radius:4px;padding:8px 13px;font-size:.9rem;cursor:pointer}
+
+.tabs{display:flex;flex-wrap:wrap;gap:0 30px;border-bottom:1px solid var(--line);margin:36px 0 10px}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;padding:12px 0;font-weight:600;font-size:1.15rem;color:var(--soft);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--green);border-color:var(--green)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.svc[hidden]{display:none}
+.svc div{padding:22px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-size:1.35rem;margin-bottom:6px}
+.svc p{color:var(--soft);max-width:52ch}
+
+.sites{display:grid;grid-template-columns:95fr 70fr;gap:48px;margin-top:44px}
+.sites h3{font-size:1.6rem}
+.big{font:700 clamp(3rem,7vw,5rem)/1 "Barlow Semi Condensed",Arial,sans-serif;color:var(--green);margin:10px 0 2px}
+.rack{display:flex;flex-wrap:wrap;gap:5px;margin:18px 0}
+.rack i{width:22px;height:22px;background:var(--pale);border-bottom:4px solid var(--yellow);transition:background .3s}
+.rack.full i{background:var(--leaf)}
+.note{color:var(--soft);font-size:.95rem}
+
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 48px;margin-top:42px}
+.vals h3{font-size:1.35rem;margin-bottom:6px;color:var(--green)}
+.about{background:var(--pale);margin-top:clamp(64px,9vw,112px);padding-bottom:clamp(64px,9vw,112px)}
+
+.road{position:relative;margin-top:44px;padding-left:96px}
+.road::before{content:"";position:absolute;left:0;top:0;bottom:0;width:60px;background:#4b504a;border-radius:4px}
+.road::after{content:"";position:absolute;left:28px;top:12px;bottom:12px;width:4px;background:repeating-linear-gradient(#fff 0 22px,transparent 22px 44px)}
+#truck{position:absolute;left:10px;top:0;width:40px;z-index:1;will-change:transform}
+.road li{list-style:none;padding:18px 0 34px;opacity:.65;transition:opacity .3s}
+.road li.past{opacity:1}
+.road h3{font-size:1.9rem;color:var(--green)}
+.road p{max-width:56ch}
+
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 48px;margin-top:42px}
+.refs blockquote{font:600 1.45rem/1.25 "Barlow Semi Condensed",Arial,sans-serif;margin-bottom:12px}
+.refs p{color:var(--soft)}
+.refs cite{display:block;font-style:normal;font-weight:600;margin-top:12px}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.duo h3{font-size:1.7rem;margin-bottom:8px}
+.duo p+p{margin-top:12px}
+.quote{display:grid;grid-template-columns:1fr 1.15fr;gap:56px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-weight:600;display:block}
+label.w,form .btn,form .note{grid-column:1/-1}
+form .btn{justify-self:start}
+input,select,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #86907f;border-radius:4px;background:#fff;font-weight:400}
+.call{margin-top:26px}
+.call a{font:700 clamp(2rem,4vw,2.8rem)/1.2 "Barlow Semi Condensed",Arial,sans-serif;color:var(--green);text-decoration:none;display:block}
+.call a:hover{text-decoration:underline}
+
+.foot{background:var(--dark);color:#fff;margin-top:clamp(64px,9vw,112px);padding:60px 0 40px;font-size:.98rem}
+.ent{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.foot h3{font-size:1.15rem;margin-bottom:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid #5b5b5b;margin-top:42px;padding-top:24px}
+@media(max-width:940px){
+.menu{display:block}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 22px 16px}
+.nav.open{display:flex}
+.nav a{padding:12px 0}
+.hero .in,.picker,.svc,.sites,.duo,.quote{grid-template-columns:minmax(0,1fr)}
+.vals,.refs,.ent{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+.vals,.refs,.ent,form{grid-template-columns:minmax(0,1fr)}
+.top .btn{display:none}.logo img{height:34px}
+.road{padding-left:82px}.rack i{width:18px;height:18px}
+.code text{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ontwerpvoorstel. De huidige website staat op <a href="https://www.tiemex.nl/">tiemex.nl</a></div>
+<header class="top"><div class="in bar">
+  <a class="logo" href="#home"><img src="https://www.tiemex.nl/wp-content/uploads/2013/10/tiemex_stefco_logo_new.jpg" alt="Tiemex & Stefco logistic services" onerror="this.replaceWith('Tiemex & Stefco')"></a>
+  <nav class="nav" id="nav" aria-label="Hoofdmenu">
+    <a href="#diensten">Diensten</a><a href="#warehousing">Warehousing</a><a href="#over-ons">Over ons</a><a href="#referenties">Referenties</a><a href="https://weborder.forallit.nl/tiemex/login.php">Track & trace</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#contact">Offerte aanvragen</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main>
+<div class="hero" id="home"><div class="in">
+  <div>
+    <h1>Vandaag opgehaald, vannacht door Europa</h1>
+    <p>Tiemex & Stefco regelt uw transport, groupage en opslag in heel Europa. Duitsland is onze specialiteit. 99,7% van onze zendingen komt op tijd aan.</p>
+    <div class="cta"><a class="btn" href="#contact">Offerte aanvragen</a><a href="tel:+31316581500">Bel 0316 - 58 15 00</a></div>
+  </div>
+  <div class="mapbox">
+    <svg id="map" viewBox="0 0 700 640" role="img" aria-label="Kaart van Europa met de vaste lijnen van Tiemex en Stefco vanuit Zevenaar">
+      <g id="lands"><path class="land" d="M434,566L434,566L434,566Z"/><path class="land" d="M138,329L138,329L138,329Z"/><path class="land" d="M130,319L130,319L130,319Z"/><path class="land" d="M118,173L111,175L117,167Z"/><path class="land served" data-c="GB" d="M137,255L124,260L119,258L110,249L101,245L95,248L90,239L94,236L108,232L117,223L117,212L106,213L118,203L136,200L142,191L141,185L145,178L140,178L134,167L139,152L129,156L119,155L114,152L112,156L109,150L120,132L118,126L121,115L113,119L116,112L111,115L111,120L105,133L101,132L108,113L119,93L110,98L103,91L116,78L113,72L117,68L115,64L119,58L126,59L123,54L125,48L130,48L131,40L136,42L163,42L159,51L145,60L146,65L141,71L153,69L158,71L175,73L179,80L174,87L168,98L161,106L150,110L159,114L146,120L150,124L158,123L165,127L172,139L175,164L185,173L194,186L191,189L196,202L189,199L195,206L198,216L192,223L196,227L201,222L211,224L221,231L222,240L217,251L211,258L201,260L203,265L197,266L199,270L212,273L211,278L187,288L180,286L168,286L157,280L154,284L144,284L144,287L134,286L126,281L118,282L113,291L109,293L102,287L91,288L80,294L74,288L79,287L96,274L99,268L106,263L126,266L142,252ZM117,199L113,204L111,196ZM174,25L174,25L174,25ZM201,-5L199,5L193,-5L193,-5L201,-5ZM162,37L162,37L162,37ZM166,39L166,39L166,39ZM165,30L168,35L161,31L162,27ZM171,26L171,26L171,26ZM94,94L94,94L94,94ZM113,133L109,131L111,124ZM107,104L100,104L103,93L108,99ZM98,115L97,123L93,124L92,117ZM100,119L102,112L106,110ZM112,41L105,48L106,51L96,57L99,52L96,49L98,43L112,37ZM102,83L102,83L102,83ZM108,67L107,73L114,77L108,82L108,77L103,76L97,67L107,63ZM92,59L92,59L92,59ZM87,75L87,75L87,75ZM84,79L84,79L84,79ZM86,170L78,169L73,157L66,164L58,160L55,153L62,148L75,136L88,134L94,136L99,150L95,153L100,155L97,166L89,171ZM163,287L158,290L154,286Z"/><path class="land" d="M705,335L703,336L702,343L688,348L678,356L671,351L663,354L647,354L641,353L637,358L634,353L619,347L624,325L629,326L623,311L629,299L639,282L644,280L644,267L633,254L630,248L636,245L642,235L658,230L671,228L694,227L697,231L705,229L705,335Z"/><path class="land served" data-c="CH" d="M367,396L367,404L368,411L380,416L386,416L386,426L381,424L376,432L367,433L361,428L361,434L355,448L344,435L343,429L330,445L325,443L314,444L309,437L309,429L302,429L294,437L294,428L315,402L316,397L323,398L328,394L344,394L348,389L360,392Z"/><path class="land" d="M520,71L517,76L519,85L509,101L510,96L507,90L506,82L512,73L517,69ZM484,123L481,115L485,104L489,90L490,91L486,107ZM498,-5L507,3L511,13L500,25L505,24L503,34L490,43L484,50L471,52L481,53L479,58L482,64L479,77L482,86L480,94L481,100L475,126L453,131L445,141L448,150L446,154L439,153L431,156L423,155L424,143L415,128L420,129L418,124L421,118L413,109L401,85L400,77L396,73L392,62L391,43L394,45L394,45L398,48L400,37L398,27L401,19L410,11L411,0L409,-5L498,-5ZM521,68L521,68L521,68ZM505,36L505,36L505,36ZM506,22L506,22L506,22Z"/><path class="land" d="M218,627L225,629L219,640L215,642L205,633L199,631L209,624L218,622ZM245,627L234,623L244,621ZM-5,553L9,544L3,538L3,530L-5,527L-5,474L-5,474L-1,477L34,485L58,495L78,495L90,502L94,500L105,505L117,505L117,505L125,511L123,516L138,522L142,527L148,527L153,531L168,533L170,529L184,535L186,538L192,541L199,547L203,545L213,548L220,545L225,547L225,561L219,566L202,574L197,579L172,584L164,590L168,594L160,596L142,617L135,627L136,642L139,645L-5,645Z"/><path class="land" d="M624,325L619,347L612,350L605,345L586,348L584,356L576,362L570,360L567,364L554,369L554,376L534,379L521,373L514,362L515,355L519,347L530,345L536,339L537,333L545,325L549,323L556,326L561,319L568,325L569,330L575,330L576,326L585,322L591,323L593,320L604,318L613,323Z"/><path class="land" d="M513,420L495,430L496,442L489,445L491,453L481,454L473,449L470,454L460,457L453,454L456,452L460,451L453,445L451,439L453,434L448,432L454,424L471,426L481,419L501,415L503,410L507,409Z"/><path class="land" d="M653,469L649,477L650,486L655,493L665,500L661,510L656,512L659,524L656,529L653,528L639,534L641,520L633,519L624,510L616,506L609,520L609,518L590,511L581,503L586,497L580,489L587,486L577,480L576,473L578,461L571,463L573,453L576,450L569,447L570,443L564,434L565,431L577,423L592,422L605,431L606,439L621,445L621,456L639,463L647,456L652,458L648,464Z"/><path class="land" d="M432,505L432,505L432,505Z"/><path class="land" d="M705,100L705,101L701,94L695,93L690,96L686,93L679,93L675,81L668,73L665,74L665,62L655,55L656,46L660,44L652,32L647,16L651,1L654,-3L652,-5L705,-5ZM563,144L558,154L569,154L568,144L583,147L592,146L598,152L597,163L599,166L554,172L543,172L548,163L548,158L557,154L562,144Z"/><path class="land" d="M705,475L693,475L689,477L667,478L660,481L661,474L653,469L648,464L652,458L647,456L639,463L621,456L621,445L606,439L605,431L592,422L608,415L619,386L621,374L626,366L633,363L637,358L641,353L647,354L663,354L671,351L678,356L688,348L702,343L703,336L705,335L705,475Z"/><path class="land" d="M-5,527L3,530L3,538L9,544L-5,553L-5,527Z"/><path class="land served" data-c="PL" d="M630,248L633,254L644,267L644,280L639,282L629,299L623,311L629,326L624,325L613,323L604,318L593,320L591,323L585,322L576,326L575,330L569,330L568,325L561,319L556,326L549,323L543,313L532,310L529,312L519,304L508,300L511,306L505,311L495,302L499,297L491,296L478,291L470,286L467,291L470,279L464,271L461,262L463,254L459,246L460,240L450,231L454,218L451,204L457,207L456,201L449,200L449,198L484,185L489,176L501,169L519,164L527,175L533,177L543,172L554,172L599,166L611,169L614,177L627,202L628,213L621,219L619,228L628,233Z"/><path class="land" d="M409,-5L411,0L410,11L401,19L398,27L400,37L398,48L394,45L385,40L380,28L378,30L378,38L375,46L367,46L348,68L342,73L331,76L323,76L322,72L316,73L314,68L303,60L300,54L302,45L310,50L307,43L308,36L313,29L298,40L295,38L298,25L305,25L313,20L305,19L312,7L318,2L318,10L322,0L312,4L301,20L295,24L297,11L301,9L297,4L299,-4L298,-5L409,-5ZM296,4L296,4L296,4Z"/><path class="land served home" data-c="NL" d="M298,297L291,294L295,286L289,281L276,274L265,276L258,275L251,271L265,269L261,263L272,248L276,234L289,225L293,220L303,217L316,216L323,221L323,230L319,241L314,241L314,246L319,248L313,257L314,263L298,266L303,275L301,285L296,290ZM265,276L259,281L249,275ZM308,214L308,214L308,214ZM300,215L300,215L300,215ZM285,219L285,219L285,219ZM289,217L289,217L289,217ZM281,226L281,226L281,226ZM261,265L261,265L261,265ZM315,212L315,212L315,212Z"/><path class="land" d="M581,503L590,511L609,518L609,520L603,524L604,530L598,533L595,529L588,544L591,553L579,542L570,538L568,534L570,531L566,522L570,520L575,505Z"/><path class="land" d="M321,511L320,511L321,511Z"/><path class="land" d="M639,534L653,528L656,529L669,536L674,544L674,556L666,564L653,567L646,575L632,578L627,577L620,567L617,560L618,548L628,538L634,539Z"/><path class="land" d="M300,316L300,321L307,327L303,337L293,334L292,322L297,315Z"/><path class="land served" data-c="LT" d="M563,144L562,144L563,144ZM599,166L597,163L598,152L592,146L583,147L568,144L561,120L570,111L576,107L590,105L611,105L623,98L627,103L636,104L651,112L656,114L656,124L662,124L660,129L655,130L649,139L648,157L636,171L614,177L611,169Z"/><path class="land" d="M368,411L367,404L368,411Z"/><path class="land served" data-c="LT" d="M656,114L651,112L636,104L627,103L623,98L611,105L590,105L576,107L570,111L561,120L557,97L561,91L561,81L564,73L577,66L589,76L593,83L599,85L608,77L609,72L605,56L616,47L631,51L642,58L649,54L655,55L665,62L665,74L668,73L675,81L679,93L675,96L672,106L663,107Z"/><path class="land" d="M609,520L616,506L624,510L633,519L641,520L639,534L634,539L628,538L618,548L615,538L604,530L603,524Z"/><path class="land served" data-c="I" d="M434,566L434,566L434,566ZM432,505L432,505L432,505ZM525,645L523,638L513,619L504,618L495,613L496,609L490,600L480,603L483,599L474,597L465,585L450,585L439,579L416,555L408,551L394,536L385,518L383,508L379,503L362,494L351,491L346,493L336,506L323,510L327,501L320,499L310,493L309,487L313,481L305,469L315,465L316,460L309,451L314,444L314,444L325,443L330,445L343,429L344,435L355,448L361,434L361,428L367,433L376,432L381,424L386,426L386,416L398,418L400,414L413,412L421,408L426,420L454,424L448,432L453,434L451,439L453,445L460,451L456,452L454,447L445,447L442,451L426,458L425,464L432,472L426,480L430,495L437,502L455,512L460,519L468,540L473,545L489,558L496,561L514,559L519,564L514,569L517,575L543,583L564,594L574,601L578,609L576,618L569,615L563,605L554,605L547,600L541,602L533,622L536,628L549,635L551,645L525,645ZM387,538L387,538L387,538ZM471,601L471,601L471,601ZM342,645L342,642L345,631L342,629L344,617L337,606L338,598L346,600L361,587L370,595L371,599L371,599L374,609L371,618L372,623L371,645L342,645ZM339,594L339,594L339,594Z"/><path class="land served" data-c="GB" d="M19,160L19,160L19,160ZM75,136L62,148L55,153L58,160L66,164L73,157L78,169L86,170L83,172L84,185L82,205L76,216L71,221L73,224L50,224L46,227L23,234L13,234L3,232L9,227L-1,227L7,222L1,222L-4,218L6,212L-2,210L4,207L10,210L9,205L15,202L31,201L10,200L19,195L25,187L32,185L23,182L18,176L13,174L14,170L21,170L19,166L26,162L20,161L22,155L20,149L33,151L46,156L45,153L56,146L45,142L53,138L57,130L70,132L76,128L80,133Z"/><path class="land" d="M619,347L634,353L637,358L633,363L626,366L621,374L619,386L608,415L592,422L577,423L565,431L556,437L542,438L533,434L518,422L513,420L507,409L503,410L510,405L509,393L512,391L510,382L520,382L521,373L534,379L554,376L554,369L567,364L570,360L576,362L584,356L586,348L605,345L612,350Z"/><path class="land" d="M618,624L614,624L607,617L611,613ZM705,637L696,631L687,630L697,623L699,625L699,625L701,628L705,629L705,637ZM705,568L704,569L697,570L701,579L699,584L705,588L705,592L705,592L698,586L690,588L679,584L679,578L672,582L674,596L694,616L684,619L688,625L680,631L697,635L705,640L705,645L643,645L637,637L644,637L645,633L637,635L624,627L615,616L620,617L624,612L621,607L629,601L631,591L635,585L632,578L646,575L653,567L666,564L674,556L690,551L699,545L705,543L705,568Z"/><path class="land served" data-c="D" d="M367,396L360,392L348,389L344,394L328,394L327,380L333,362L339,352L325,347L311,346L303,337L307,327L300,321L300,316L305,311L303,302L298,297L296,290L301,285L303,275L298,266L314,263L313,257L319,248L314,246L314,241L319,241L323,230L323,221L321,218L325,209L338,209L342,216L347,214L349,203L361,204L355,202L354,192L350,187L355,183L350,172L362,175L369,174L374,179L371,185L376,185L387,190L392,188L390,199L399,201L406,194L411,193L419,184L427,185L435,193L440,192L443,201L451,204L454,218L450,231L460,240L459,246L463,254L461,262L464,271L470,279L467,291L461,287L459,290L443,298L442,300L423,309L418,317L425,323L422,328L427,336L452,356L450,363L446,362L445,367L433,375L439,390L438,396L431,390L421,389L421,392L412,394L397,400L394,396L385,396L383,403L371,395ZM439,185L434,190L430,181L434,176ZM449,198L449,200L444,200L442,193ZM396,186L396,186L396,186ZM344,176L344,172L349,172ZM349,178L349,178L349,178Z"/><path class="land served" data-c="F" d="M367,540L368,560L360,584L351,577L353,574L347,567L349,562L346,554L349,548L359,542L362,543L364,534ZM328,394L323,398L316,397L315,402L294,428L294,437L302,429L309,429L309,437L314,444L309,451L316,460L315,465L305,469L313,481L309,487L310,493L320,499L327,501L323,510L321,511L320,511L305,522L300,528L292,531L276,525L269,518L259,520L247,512L228,523L223,531L225,547L220,545L213,548L203,545L199,547L192,541L186,538L184,535L170,529L168,533L153,531L148,527L142,527L138,522L123,516L125,511L117,505L125,501L134,471L138,454L142,443L147,450L144,436L143,419L131,411L127,401L128,395L125,390L131,386L120,385L122,380L115,378L108,371L94,364L86,363L80,356L87,353L81,346L81,341L95,338L102,339L112,337L117,339L122,347L127,345L148,348L145,343L147,331L143,316L155,317L156,326L175,332L187,328L181,326L183,320L192,316L205,314L212,306L213,292L221,285L232,283L237,295L243,293L245,301L252,304L253,308L262,311L261,319L271,319L275,315L275,325L283,329L287,334L293,334L303,337L311,346L325,347L339,352L333,362L327,380ZM141,431L141,431L141,431Z"/><path class="land" d="M528,-5L526,0L519,-3L521,-5L528,-5ZM520,-2L520,-2L520,-2ZM535,0L535,0L535,0Z"/><path class="land" d="M578,-5L572,1L574,-5L578,-5ZM565,-5L563,-4L563,-5L565,-5ZM550,-4L550,-4L550,-4Z"/><path class="land served" data-c="LT" d="M652,-5L654,-3L651,1L647,16L652,32L660,44L656,46L655,55L655,55L649,54L642,58L631,51L616,47L605,56L605,41L599,45L593,43L588,37L584,27L584,18L592,14L596,7L612,2L612,-1L629,-3L635,-1L650,-3L651,-5L652,-5ZM573,38L585,41L577,50L569,54L563,51L562,44L568,43ZM577,31L572,37L569,32L563,30L570,25L576,26ZM585,38L585,38L585,38Z"/><path class="land" d="M417,144L412,154L415,159L410,162L409,174L406,175L402,163L396,162L390,147L396,145L398,140L402,140L404,147L405,139L411,134L417,135ZM369,174L362,175L350,172L349,156L341,151L342,139L341,134L342,120L350,123L357,114L359,117L360,108L356,107L352,116L347,118L344,112L350,104L361,103L365,101L372,90L381,85L380,90L381,100L377,108L377,119L387,122L387,129L378,132L376,142L366,154L368,161L364,168ZM384,150L387,159L387,165L381,167L373,164L371,153ZM397,172L404,174L405,178L399,180L392,175L392,170ZM386,176L384,173L389,167ZM418,169L412,171L414,167ZM419,149L419,149L419,149ZM382,173L382,173L382,173ZM374,172L374,172L374,172ZM383,145L383,145L383,145ZM390,100L390,100L390,100ZM462,164L455,162L456,156L463,160Z"/><path class="land served" data-c="CZ" d="M549,323L545,325L537,333L536,339L530,345L519,347L515,355L505,350L497,352L481,347L475,347L474,354L470,359L457,360L452,356L427,336L422,328L425,323L418,317L423,309L442,300L443,298L459,290L461,287L467,291L470,286L478,291L491,296L499,297L495,302L505,311L511,306L508,300L519,304L529,312L532,310L543,313Z"/><path class="land" d="M453,454L460,457L470,454L473,449L481,454L491,453L489,445L496,442L495,430L513,420L518,422L533,434L542,438L556,437L565,431L564,434L570,443L569,447L576,450L573,453L571,463L563,458L549,457L545,460L530,459L525,456L517,459L513,465L506,460L501,461L501,474L511,482L513,490L525,502L539,510L540,515L548,522L547,525L531,513L519,510L510,511L509,507L498,500L489,490L497,489L483,477L482,466L469,459L463,475L455,467ZM527,526L527,526L527,526ZM538,520L527,522L520,520ZM529,517L529,517L529,517ZM492,496L492,496L492,496ZM481,469L473,466L475,462ZM482,476L482,476L482,476ZM491,488L491,488L491,488ZM492,500L492,500L492,500ZM495,499L495,499L495,499ZM475,479L470,471L471,464ZM549,530L549,530L549,530ZM568,534L570,538L549,526Z"/><path class="land" d="M705,543L699,545L690,551L674,556L674,544L669,536L656,529L659,524L656,512L661,510L665,500L655,493L650,486L649,477L653,469L661,474L660,481L667,478L689,477L693,475L705,475L705,543Z"/><path class="land" d="M581,503L575,505L570,520L566,522L570,531L568,534L549,526L547,525L548,522L540,515L539,510L525,502L513,490L511,482L501,474L501,461L506,460L513,465L517,459L525,456L530,459L545,460L549,457L563,458L571,463L578,461L576,473L577,480L587,486L580,489L586,497Z"/><path class="land served" data-c="B" d="M265,276L276,274L289,281L295,286L291,294L298,297L303,302L305,311L300,316L297,315L292,322L293,334L287,334L283,329L275,325L275,315L271,319L261,319L262,311L253,308L252,304L245,301L243,293L237,295L232,283L249,275L259,281Z"/><path class="land" d="M705,229L697,231L694,227L671,228L658,230L642,235L636,245L630,248L628,233L619,228L621,219L628,213L627,202L614,177L636,171L648,157L649,139L655,130L660,129L662,124L656,124L656,114L663,107L672,106L675,96L679,93L686,93L690,96L695,93L701,94L705,101L705,100L705,229Z"/><path class="land served" data-c="A" d="M367,404L367,396L371,395L383,403L385,396L394,396L397,400L412,394L421,392L421,389L431,390L438,396L439,390L433,375L445,367L446,362L450,363L452,356L457,360L470,359L474,354L475,347L481,347L497,352L505,350L515,355L514,362L521,373L520,382L510,382L512,391L509,393L510,405L503,410L501,415L481,419L471,426L454,424L426,420L421,408L413,412L400,414L398,418L386,416L380,416L368,411Z"/><path class="land" d="M192,541L186,538L192,541Z"/><path class="land" d="M591,553L588,544L595,529L598,533L604,530L615,538L618,548L617,560L620,567L627,577L632,578L635,585L631,591L629,601L621,607L624,612L620,617L615,616L610,606L601,603L596,589L597,581L595,566L597,554Z"/></g><g id="routes"></g><g id="trucks"></g><g id="codes"></g>
+    </svg>
+    <button class="pause" id="pause">Pauzeer</button>
+  </div>
+  <div class="picker">
+    <div aria-live="polite"><h2 id="cname"></h2><p id="ctext"></p></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div></div>
+
+<section class="sec in" id="diensten">
+  <h2>Van één pakket tot een complete lading</h2>
+  <p class="lead">U krijgt één vaste contactpersoon voor elke zending. Wij rijden met eigen materieel en werken met meer dan 250 partners in heel Europa.</p>
+  <div class="tabs" role="tablist" aria-label="Diensten"></div>
+  <div id="panels"></div>
+</section>
+
+<section class="sec in" id="warehousing">
+  <h2>Ruimte voor 16.500 pallets</h2>
+  <p class="lead">Twee verwarmde, goed beveiligde warehouses, allebei vlak bij de snelweg. Laden en lossen kan op bijna elk gewenst moment.</p>
+  <div class="sites">
+    <div><h3>Zevenaar</h3><p>Hecto 1, aan de A12</p><div class="big">9.500</div><p>palletplaatsen</p><div class="rack" data-n="95" aria-hidden="true"></div></div>
+    <div><h3>Andelst</h3><p>Geurdeland 10, aan de A15</p><div class="big">7.000</div><p>palletplaatsen</p><div class="rack" data-n="70" aria-hidden="true"></div></div>
+  </div>
+  <p class="note">Elk blokje staat voor 100 palletplaatsen.</p>
+</section>
+
+<section class="about sec" id="over-ons"><div class="in">
+  <h2>Groot genoeg om alles te regelen, klein genoeg om te luisteren</h2>
+  <p class="lead">U krijgt de mogelijkheden van een grote logistieke partij en de service van een kleine. Klanten blijven lang bij ons, omdat ze niet anders willen.</p>
+  <div class="vals">
+    <div><h3>Kwaliteit</h3><p>Onze diensten, processen en communicatie zijn erop gericht uw verwachtingen te overtreffen.</p></div>
+    <div><h3>Snelheid</h3><p>Uw goederen zijn er wanneer u ze nodig heeft, ook als de levertijd onmogelijk lijkt.</p></div>
+    <div><h3>Betrouwbaarheid</h3><p>Wij komen onze beloften en afgesproken prestaties na.</p></div>
+    <div><h3>Flexibiliteit</h3><p>Loopt het anders dan gepland, dan lossen wij het op. Ook bij spoed.</p></div>
+    <div><h3>Gemak</h3><p>U hoeft niet na te denken over ingewikkelde processen. Ook de nazorg doen wij.</p></div>
+    <div><h3>Eerlijke prijs</h3><p>Dankzij ons partnernetwerk betaalt u een scherp tarief zonder in te leveren op kwaliteit.</p></div>
+  </div>
+</div></section>
+
+<section class="sec in" id="historie">
+  <h2>Onderweg sinds 1989</h2>
+  <ol class="road" id="road">
+    <svg id="truck" viewBox="0 0 40 92" aria-hidden="true"><rect x="3" y="0" width="34" height="62" rx="2" fill="#fff"/><rect x="3" y="0" width="34" height="62" rx="2" fill="none" stroke="#c9d1c6" stroke-width="2"/><rect x="8" y="62" width="24" height="5" fill="#222"/><rect x="4" y="66" width="32" height="24" rx="5" fill="#2f9a2d"/><rect x="7" y="78" width="26" height="7" rx="2" fill="#1f241e"/><rect x="6" y="88" width="7" height="3" fill="#ffc91f"/><rect x="27" y="88" width="7" height="3" fill="#ffc91f"/></svg>
+    <li><h3>1989</h3><p>Frank Tiemissen en Jan de Graaf richten op 9 november Tiemex op in Zevenaar. Ze beginnen met import en export, eerst vooral op Duitsland.</p></li>
+    <li><h3>1994</h3><p>De vraag groeit. Tiemex neemt een eigen warehouse in gebruik.</p></li>
+    <li><h3>1996</h3><p>Marcel Stevens start Stefco in Ede, met voorraadbeheer, overslag en orderpicking. Binnen vijf jaar zijn er vier hallen.</p></li>
+    <li><h3>2002</h3><p>Stefco opent een nieuw logistiek centrum in Andelst.</p></li>
+    <li><h3>2003</h3><p>Tiemex neemt de activiteiten van een transportbedrijf uit Nijmegen over.</p></li>
+    <li><h3>2004</h3><p>In Zevenaar bouwt Tiemex een nieuw logistiek centrum.</p></li>
+    <li><h3>2006</h3><p>Tiemex en Stefco gaan samen verder als één bedrijf, met 73 medewerkers.</p></li>
+  </ol>
+</section>
+
+<section class="sec in" id="referenties">
+  <h2>Wat klanten over ons zeggen</h2>
+  <div class="refs">
+    <div><blockquote>“Men doet wat men belooft!”</blockquote><p>Tiemex verzorgt al ruim 10 jaar de complete logistiek, van inslag tot verzending.</p><cite>Erik Brevé, directeur Invotis B.V.</cite></div>
+    <div><blockquote lang="de">“Tiemex ist unser Partner für den niederländischen Markt.”</blockquote><p>Ongeveer 3.000 pallets opgeslagen in Andelst en just-in-time levering aan Nederlandse klanten.</p><cite>Christian Stangrecki, Klingele Papierwerke</cite></div>
+    <div><blockquote lang="en">“I give my full recommendation for any company”</blockquote><p>Klant sinds 2008. Het warehouse is ingericht naar hun eigen specificaties.</p><cite>Eric van Alphen, Ultra Clean Technologies</cite></div>
+    <div><blockquote>“De dienstverlening is punctueel en zorgvuldig.”</blockquote><p>Waardeert het praktisch meedenken, de open communicatie en de goede tarieven.</p><cite>Patrick Bliekendaal, Orientec Trading – Bibia Logistics</cite></div>
+    <div><blockquote>“met als resultaat een tevreden klant”</blockquote><p>Besteedde opslag en distributie uit om zich op de productie te kunnen richten.</p><cite>Oliver Goud, logistics manager M&G Group Europe</cite></div>
+    <div><blockquote>“Tiemex is een kwalitatieve en flexibele logistiek dienstverlener.”</blockquote><p>Werkt met ons samen voor warehousing en wegtransport.</p><cite>Erik Wallet, import & export Best Sellers B.V.</cite></div>
+  </div>
+</section>
+
+<section class="sec in duo">
+  <div id="mvo"><h3>Maatschappelijk betrokken</h3><p>U kunt zendingen CO₂-neutraal laten vervoeren en uw goederen liggen in een milieuvriendelijk warehouse.</p><p>Onze vrachtwagens rijden ook mee in het Fatima-konvooi, voor mensen met een verstandelijke beperking.</p></div>
+  <div id="werken-bij"><h3>Werken bij Tiemex & Stefco</h3><p>Wij zijn een financieel gezond bedrijf en zoeken mensen die plezier hebben in hun vak. Goede prestaties belonen we met een bonus.</p><p>Staat er geen passende vacature open? Stuur een open sollicitatie naar <a href="mailto:info@tiemex.nl?subject=Open%20sollicitatie">info@tiemex.nl</a>.</p></div>
+</section>
+
+<section class="sec in quote" id="contact">
+  <div>
+    <h2>Waar moet het naartoe?</h2>
+    <p class="lead">Vertel ons wat u wilt versturen of opslaan. U krijgt een vrijblijvende offerte. Weet u nog niet wat u nodig heeft? Bel ons, dan denken we mee.</p>
+    <div class="call"><a href="tel:+31316581500">0316 - 58 15 00</a><p>Tiemex, Zevenaar</p></div>
+    <div class="call"><a href="tel:+31488471460">0488 - 47 14 60</a><p>Stefco, Andelst</p></div>
+    <p class="call"><strong>Spoed buiten kantooruren of in het weekend?</strong><br>Bel <a style="display:inline;font:inherit;text-decoration:underline" href="tel:+31653717810">06 - 53 71 78 10</a></p>
+  </div>
+  <form id="form">
+    <label>Naam<input name="Naam" autocomplete="name" required></label>
+    <label>Bedrijf<input name="Bedrijf" autocomplete="organization"></label>
+    <label>E-mail<input name="E-mail" type="email" autocomplete="email" required></label>
+    <label>Telefoon<input name="Telefoon" type="tel" autocomplete="tel"></label>
+    <label class="w">Dienst<select name="Dienst"><option>Transport</option><option>Groupage en lijndistributie</option><option>Warehousing</option><option>Express of bijzonder transport</option><option>Douane</option><option>Weet ik nog niet</option></select></label>
+    <label>Van<input name="Van" placeholder="Plaats en land"></label>
+    <label>Naar<input name="Naar" placeholder="Plaats en land"></label>
+    <label class="w">Wat wilt u versturen of opslaan?<textarea name="Omschrijving" rows="4" required></textarea></label>
+    <button class="btn">Open als e-mail</button>
+    <p class="note">Uw e-mailprogramma opent met alles ingevuld. U verstuurt het bericht zelf.</p>
+  </form>
+</section>
+</main>
+
+<footer class="foot"><div class="in">
+  <div class="ent">
+    <div><h3>Tiemex logistic services b.v.</h3><p>Hecto 1<br>6902 KM Zevenaar<br><a href="tel:+31316581500">+31 (0)316 581500</a><br><a href="mailto:info@tiemex.nl">info@tiemex.nl</a><br>KvK 10025040<br>BTW NL005984117B01</p></div>
+    <div><h3>Stefco logistic services b.v.</h3><p>Geurdeland 10<br>6673 DR Andelst<br><a href="tel:+31488471460">+31 (0)488 471460</a><br>Fax +31 (0)488 422321<br><a href="mailto:info@stefco.nl">info@stefco.nl</a><br>KvK 09092700<br>BTW NL808902246B01</p></div>
+    <div><h3>Tiemex Road B.V.</h3><p>Hecto 1<br>6902 KM Zevenaar<br>KvK 85096059<br>BTW NL863506987B01</p></div>
+    <div><h3>Tiemex Warehousing B.V.</h3><p>Hecto 1<br>6902 KM Zevenaar<br>KvK 85096067<br>BTW NL863506975B01</p></div>
+  </div>
+  <div class="links">
+    <a href="https://weborder.forallit.nl/tiemex/login.php">Track & trace inloggen</a>
+    <a href="https://www.tiemex.nl/track-trace-aanvraag">Track & trace aanvragen</a>
+    <a href="https://www.tiemex.nl/voorwaarden/">Voorwaarden</a>
+    <a href="https://www.tiemex.nl/privacy-statement/">Privacy</a>
+    <a href="https://www.tiemex.nl/disclaimer/">Disclaimer</a>
+    <a href="https://www.linkedin.com/company/1453436/">LinkedIn</a>
+    <a href="https://www.facebook.com/profile.php?id=100063441801120">Facebook</a>
+  </div>
+</div></footer>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const el = (n, a = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// ---------- Landen: hier kunt u teksten aanpassen ----------
+const pts = {"NL":[301,261],"D":[394,293],"B":[267,309],"F":[217,412],"GB":[162,219],"CH":[333,418],"A":[467,393],"I":[413,512],"CZ":[479,319],"PL":[549,244],"LT":[612,128]};
+const day = "Elke dag een vaste verbinding. ";
+const countries = {
+  D:  ["Duitsland", day + "Onze specialiteit sinds 1989, met meerdere Duitse partners."],
+  NL: ["Nederland", "Elke dag halen wij zendingen op. Binnen Nederland bezorgen we via een fijnmazig netwerk."],
+  B:  ["België", day + "Van los pakket tot complete lading."],
+  F:  ["Frankrijk", day + "Van los pakket tot complete lading."],
+  GB: ["Groot-Brittannië", day + "Wij rijden op Engeland, Schotland en Ierland."],
+  CH: ["Zwitserland", day + "Wij kunnen ook de douane voor u regelen."],
+  A:  ["Oostenrijk", day + "Van los pakket tot complete lading."],
+  I:  ["Italië", day + "Van los pakket tot complete lading."],
+  CZ: ["Tsjechië", day + "Van los pakket tot complete lading."],
+  PL: ["Polen", "Twee keer per week een vaste verbinding met onze Poolse partner."],
+  LT: ["Baltische staten", "Eén keer per week een vaste verbinding. Onze partner in Litouwen bezorgt ook in Letland en Estland."]
+};
+const routes = {};
+for (const c in countries) {
+  const [x, y] = pts[c], [hx, hy] = pts.NL;
+  if (c !== "NL") {
+    const dx = x - hx, dy = y - hy, p = el("path", { class: "route", d: `M${hx} ${hy}Q${hx + dx / 2 + dy * .18} ${hy + dy / 2 - Math.abs(dx) * .18} ${x} ${y}` });
+    $("#routes").append(p);
+    const t = el("g"); t.innerHTML = '<rect x="-13" y="-5" width="18" height="10" rx="1" fill="#ffc91f"/><rect x="6" y="-4.500" width="7" height="9" rx="2" fill="#fff"/>';
+    $("#trucks").append(t);
+    routes[c] = { p, t, len: p.getTotalLength(), at: Math.random() };
+  }
+  const g = el("g", { class: "code", transform: `translate(${x} ${y})`, "data-c": c });
+  g.innerHTML = `<circle r="16"/><text>${c}</text>`; g.onclick = () => pick(c);
+  $("#codes").append(g);
+  const b = document.createElement("button"); b.textContent = countries[c][0]; b.dataset.c = c; b.onclick = () => pick(c);
+  $("#chips").append(b);
+}
+$$(".land.served").forEach(l => l.onclick = () => pick(l.dataset.c));
+function pick(c) {
+  $("#cname").textContent = countries[c][0]; $("#ctext").textContent = countries[c][1];
+  $$("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
+  $$(".land,.code").forEach(l => l.classList.toggle("on", l.dataset.c === c));
+  for (const k in routes) routes[k].p.classList.toggle("on", k === c);
+}
+pick("D");
+
+// ---------- Rijdende vrachtwagens ----------
+let run = !calm, last = 0;
+function place(r) {
+  const back = r.at > 1, f = back ? 2 - r.at : r.at, d = f * r.len;
+  const a = r.p.getPointAtLength(d), b = r.p.getPointAtLength(Math.min(r.len, d + 1)), a0 = r.p.getPointAtLength(Math.max(0, d - 1));
+  const ang = Math.atan2(b.y - a0.y, b.x - a0.x) * 57.3 + (back ? 180 : 0);
+  r.t.setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${ang})`);
+}
+function tick(now) {
+  const dt = Math.min(50, now - last); last = now;
+  if (run && scrollY < innerHeight * 1.5) for (const k in routes) { const r = routes[k]; r.at = (r.at + dt * .032 / r.len) % 2; place(r); }
+  if (run) requestAnimationFrame(tick);
+}
+for (const k in routes) place(routes[k]);
+const pb = $("#pause"); pb.textContent = run ? "Pauzeer" : "Speel af";
+pb.onclick = () => { run = !run; pb.textContent = run ? "Pauzeer" : "Speel af"; if (run) requestAnimationFrame(tick); };
+if (run) requestAnimationFrame(tick);
+
+// ---------- Diensten: hier kunt u teksten aanpassen ----------
+const services = {
+  "Transport": [
+    ["Deel- en complete ladingen", "Onze expediteurs plannen uw vracht, met eigen materieel of een vaste partner."],
+    ["Groupage en lijndistributie", "Dozen, pakketten, pallets en deelpartijen rijden elke dag mee. 's Nachts wisselen onze partners ze uit op hubs in Europa."],
+    ["Distributie in Nederland", "Een fijnmazig netwerk voor bezorging in het hele land."],
+    ["Overige landen", "Ook buiten onze vaste lijnen, binnen en buiten de EU. Vaste partners rijden, wij houden de regie."]
+  ],
+  "Logistiek": [
+    ["Douane", "Wij regelen de douaneafhandeling van uw zendingen."],
+    ["Supply chain management", "Wij ontwerpen en sturen uw logistieke proces aan, van inkoop tot levering."],
+    ["E-logistics", "Logistiek voor webshops en online verkoop."],
+    ["Logistiek uitbesteden", "Laat alles aan ons over en richt u op uw eigen werk."]
+  ],
+  "Warehousing": [
+    ["Opslag", "Pallets, bulk, hoogwaardige goederen en verwarmde opslag."],
+    ["Containers lossen", "Handmatig of machinaal, ook op pallets."],
+    ["Voorraadbeheer", "Administratie, aansturing van de goederenstroom en inkoopplanning."],
+    ["Co-packing", "Handmatig en machinaal inpakken en ompakken."],
+    ["Value added logistics", "Reparatie, facturatie, orderbeheer en inklaring."],
+    ["Retouren en rapportage", "Wij halen retouren op en controleren ze. Uw voorraad volgt u online in ons systeem."]
+  ],
+  "Express en bijzonder": [
+    ["Express door Europa", "Snelle, betrouwbare levering via meer dan 250 partners."],
+    ["Sneltransport en koerier", "Vandaag laden en vandaag lossen. Regionaal, nationaal en internationaal."],
+    ["Exceptioneel en XXL", "Voor goederen die niet in een standaardsysteem passen."],
+    ["Beveiligd transport", "Extra maatregelen, afgestemd op uw zending."],
+    ["Beurstransport", "Naar de beurs en weer terug, met specialisten die dit al jaren doen."],
+    ["Koel en geconditioneerd", "Vervoer op de juiste temperatuur."],
+    ["ADR, gevaarlijke stoffen", "Onze ADR-specialisten vervoeren en geven advies."]
+  ]
+};
+const tabs = $(".tabs");
+Object.entries(services).forEach(([name, list], i) => {
+  const b = document.createElement("button"), p = document.createElement("div");
+  b.textContent = name; b.id = "t" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "p" + i);
+  p.id = "p" + i; p.className = "svc"; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id);
+  p.innerHTML = list.map(([h, t]) => `<div><h3>${h}</h3><p>${t}</p></div>`).join("");
+  b.onclick = () => open(i);
+  b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = (i + d + 4) % 4; open(n); tabs.children[n].focus(); } };
+  tabs.append(b); $("#panels").append(p);
+});
+function open(n) { [...tabs.children].forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; $("#p" + i).hidden = i !== n; }); }
+open(0);
+
+// ---------- Palletstelling vult zich ----------
+$$(".rack").forEach(r => {
+  for (let i = 0; i < r.dataset.n; i++) { const k = document.createElement("i"); if (!calm) k.style.transitionDelay = i * 12 + "ms"; r.append(k); }
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { r.classList.add("full"); o.disconnect(); } }, { threshold: .3 }).observe(r);
+});
+
+// ---------- Vrachtwagen rijdt mee met scrollen ----------
+const road = $("#road"), stops = $$("#road li");
+function drive() {
+  const b = road.getBoundingClientRect(), y = Math.max(0, Math.min(b.height - 92, innerHeight * .55 - b.top));
+  $("#truck").style.transform = `translateY(${y}px)`;
+  stops.forEach(s => s.classList.toggle("past", s.offsetTop <= y + 92));
+}
+addEventListener("scroll", drive, { passive: true }); addEventListener("resize", drive); drive();
+
+// ---------- Menu en formulier ----------
+const menu = $(".menu"), nav = $("#nav");
+menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
+nav.onclick = () => { nav.classList.remove("open"); menu.setAttribute("aria-expanded", false); };
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const text = [...new FormData(e.target)].filter(f => f[1]).map(f => f.join(": ")).join("\n");
+  location.href = "mailto:info@tiemex.nl?subject=" + encodeURIComponent("Offerteaanvraag via website") + "&body=" + encodeURIComponent(text);
+};
+</script>
+</body>
+</html>
